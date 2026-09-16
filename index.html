@@ -30,7 +30,7 @@
 
 <section class="hero">
   <div class="hero-content">
-    <h1>From Waste To Worth From Today To Tomorrow</h1>
+    <h1>From Waste <br> To Worth <br> From Today <br> To Tomorrow</h1>
     <p>Manufacturer & Supplier of Recycled Plastic Granules</p>
     <a href="#contact" class="btn">Request A Quote</a>
   </div>
@@ -46,19 +46,19 @@
 
 <br>But for us, sustainability goes beyond environment.
 
-<br>It is also about people.
+<b>It is also about people.</b>
 <br>We believe that a better future must be built on fairness, dignity, and equal opportunity. That is why we are committed to providing equal wages to men and women for equal work, creating a workplace where every individual is valued for their contribution, not defined by gender.
 
 <br>And when it comes to our customers, we believe in something simple:
 
-<br>Our word is our commitment.
+<br><b>Our word is our commitment.</b>
 <br>We work to deliver what we promise - the right quality, the right value, and the right commitment, on time. Because strong businesses are not built only on transactions, they are built on trust, consistency, and relationships that last.
 
 <br>From the plastic we recover, to the resources we create, to the people we empower, every part of our journey is driven by purpose.
 
 <br>We are working towards a world where plastic waste becomes a resource, recycling becomes a habit, businesses grow responsibly, and sustainability becomes part of everyday progress.
 
-<br>We don't just recycle plastic. We empower people. We build trust. We create a better tomorrow.
+<br><b>We don't just recycle plastic. We empower people. We build trust. We create a better tomorrow.</b>
     </p>
   </div>
 </section>
@@ -67,25 +67,55 @@
   <div class="container">
     <div class="section-title">
       <h2>Our Product Range</h2>
-      <p>Premium Reprocessed Plastic Granules</p>
+      <p>Reprocessed Plastic Granules</p>
     </div>
     <div class="products">
+      
       <div class="card">
-        <img src="black granual.jpeg" alt="Black Granules" loading="lazy">
-        <h3>Black Granules</h3>
+        <img src="Polypropylene (Pp) Green.jpeg" alt="Polypropylene (Pp) Green" loading="lazy">
+        <h3>Polypropylene (Pp) Green</h3>
       </div>
+
       <div class="card">
-        <img src="brown granual.jpeg" alt="Brown Granules" loading="lazy">
-        <h3>Brown Granules</h3>
+        <img src="Polypropylene (Pp) Red.jpeg" alt="Polypropylene (Pp) Red" loading="lazy">
+        <h3>Polypropylene (Pp) Red</h3>
       </div>
+
       <div class="card">
-        <img src="green granual.jpeg" alt="Green Granules" loading="lazy">
-        <h3>Green Granules</h3>
+        <img src="Polypropylene (Pp) Blue.jpeg" alt="Polypropylene (Pp) Blue" loading="lazy">
+        <h3>Polypropylene (Pp) Blue</h3>
       </div>
+
       <div class="card">
-        <img src="orange granual.jpeg" alt="Orange Granules" loading="lazy">
-        <h3>Orange Granules</h3>
+        <img src="Polypropylene (Pp) Natural.jpeg" alt="Polypropylene (Pp) Natural" loading="lazy">
+        <h3>Polypropylene (Pp) Natural</h3>
       </div>
+
+      <div class="card">
+        <img src="Polypropylene (Pp) Brown.jpeg" alt="Polypropylene (Pp) Brown" loading="lazy">
+        <h3>Polypropylene (Pp) Brown</h3>
+      </div>
+
+      <div class="card">
+        <img src="Polypropylene (Pp) Black.jpeg" alt="Polypropylene (Pp) Black" loading="lazy">
+        <h3>Polypropylene (Pp) Black</h3>
+      </div>
+
+      <div class="card">
+        <img src="Polypropylene (Pp) White.jpeg" alt="Polypropylene (Pp) White" loading="lazy">
+        <h3>Polypropylene (Pp) White</h3>
+      </div>
+
+      <div class="card">
+        <img src="Polypropylene (Pp) Dull White.jpeg" alt="Polypropylene (Pp) Dull White" loading="lazy">
+        <h3>Polypropylene (Pp) Dull White</h3>
+      </div>
+
+      <div class="card">
+        <img src="Polypropylene (Pp) Grey.jpeg" alt="Polypropylene (Pp) Grey" loading="lazy">
+        <h3>Polypropylene (Pp) Grey</h3>
+      </div>
+
     </div>
   </div>
 </section>
@@ -224,6 +254,38 @@
     link.addEventListener('click', () => {
       navLinks.classList.remove('active');
     });
+  });
+
+  // ================= PRODUCT CARD MAXIMIZE SCRIPT ================= //
+  
+  // 1. Create the dark overlay background dynamically
+  const overlay = document.createElement('div');
+  overlay.classList.add('card-overlay');
+  document.body.appendChild(overlay);
+
+  // 2. Get all product cards
+  const productCards = document.querySelectorAll('.card');
+
+  // 3. Add click event to each card
+  productCards.forEach(card => {
+    card.addEventListener('click', () => {
+      // Add maximized class to the clicked card
+      card.classList.add('maximized');
+      // Show the dark background
+      overlay.classList.add('active');
+      // Stop the website background from scrolling
+      document.body.style.overflow = 'hidden'; 
+    });
+  });
+
+  // 4. Click the dark overlay to close the card
+  overlay.addEventListener('click', () => {
+    // Remove maximized class from all cards
+    productCards.forEach(card => card.classList.remove('maximized'));
+    // Hide the dark background
+    overlay.classList.remove('active');
+    // Restore website scrolling
+    document.body.style.overflow = ''; 
   });
 </script>
 
