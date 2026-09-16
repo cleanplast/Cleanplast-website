@@ -521,7 +521,84 @@ footer a:hover {
   }
 
   .products {
-    grid-template-columns: 1fr; /* Stack products on mobile */
+    grid-template-columns: repeat(2, 1fr); /* Shows 2 products per row */
+    gap: 15px; /* Reduces gap slightly so they fit nicely on small screens */
   }
+
+  /* Optional but recommended: Scale down the card contents for mobile */
+  .card img {
+    height: 150px; /* Keeps images well-proportioned on phones */
+  }
+
+  .card h3 {
+    font-size: 0.95rem; /* Slightly smaller text */
+    padding: 12px 8px;
+  }
+  /* ================= MAXIMIZED PRODUCT CARDS ================= */
+.card {
+  cursor: pointer; /* Shows a pointing finger so users know it's clickable */
+  z-index: 1;
+}
+
+/* The dark background overlay */
+.card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.card-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The centered, maximized state */
+.card.maximized {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.1); /* Centers and enlarges slightly */
+  z-index: 2000;
+  width: 90%;
+  max-width: 400px;
+  margin: 0;
+  cursor: default;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* Override the normal hover effect when the card is maximized */
+.card.maximized:hover {
+  transform: translate(-50%, -50%) scale(1.1); 
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* Make the image larger when maximized */
+.card.maximized img {
+  height: 320px;
+}
+
+/* Mobile adjustments for the maximized card */
+@media(max-width: 768px) {
+  .card.maximized {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  .card.maximized:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  .card.maximized img {
+    height: 250px;
+  }
+  .logo img {
+    max-height: 45px; /* Reduced from 55px */
+  }
+}
   
 }
